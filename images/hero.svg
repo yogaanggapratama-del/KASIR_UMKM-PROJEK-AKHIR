@@ -1,0 +1,47 @@
+<svg viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3f2ee"/>
+      <stop offset="100%" stop-color="#faf8f3"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="560" height="460" rx="28" fill="url(#bgGrad)"/>
+
+  <!-- counter -->
+  <rect x="60" y="300" width="440" height="110" rx="14" fill="#0f6e5d"/>
+  <rect x="60" y="300" width="440" height="18" rx="9" fill="#14876f"/>
+
+  <!-- POS monitor -->
+  <rect x="190" y="150" width="180" height="130" rx="12" fill="#ffffff" stroke="#e4e1d6" stroke-width="2"/>
+  <rect x="205" y="165" width="150" height="80" rx="6" fill="#e3f2ee"/>
+  <rect x="215" y="176" width="70" height="8" rx="4" fill="#0f6e5d"/>
+  <rect x="215" y="192" width="110" height="6" rx="3" fill="#5b6d68"/>
+  <rect x="215" y="204" width="90" height="6" rx="3" fill="#5b6d68"/>
+  <rect x="215" y="218" width="60" height="10" rx="5" fill="#f2a93b"/>
+  <rect x="255" y="280" width="20" height="18" fill="#c9c4b3"/>
+  <rect x="235" y="296" width="60" height="8" rx="4" fill="#c9c4b3"/>
+
+  <!-- receipt printer -->
+  <rect x="395" y="200" width="70" height="55" rx="8" fill="#ffffff" stroke="#e4e1d6" stroke-width="2"/>
+  <rect x="405" y="248" width="50" height="70" fill="#ffffff" stroke="#e4e1d6" stroke-width="2"/>
+  <rect x="412" y="258" width="36" height="4" fill="#c9c4b3"/>
+  <rect x="412" y="267" width="36" height="4" fill="#c9c4b3"/>
+  <rect x="412" y="276" width="24" height="4" fill="#c9c4b3"/>
+  <rect x="412" y="290" width="36" height="6" fill="#f2a93b"/>
+
+  <!-- coins / basket on counter -->
+  <circle cx="120" cy="330" r="14" fill="#f2a93b"/>
+  <circle cx="145" cy="335" r="14" fill="#d98f1f"/>
+  <circle cx="132" cy="315" r="14" fill="#f2a93b"/>
+
+  <rect x="415" y="335" width="60" height="45" rx="6" fill="#f2a93b"/>
+  <path d="M415 335 L445 310 L475 335" fill="none" stroke="#d98f1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- simple person silhouette -->
+  <circle cx="475" cy="130" r="22" fill="#0f6e5d"/>
+  <path d="M440 210 q35 -45 70 0 z" fill="#0f6e5d"/>
+
+  <circle cx="95" cy="140" r="16" fill="#14876f"/>
+  <path d="M65 205 q30 -38 60 0 z" fill="#14876f"/>
+</svg>

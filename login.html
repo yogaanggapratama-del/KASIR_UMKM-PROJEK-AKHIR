@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - KasirKu UMKM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo"><h2>KasirKu UMKM</h2></div>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="index.html#ai">AI Chat</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="login.html" class="nav-cta">Login</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Masuk ke Dashboard</h1>
+    <p class="sub">Kelola produk, transaksi, dan laporan usaha Anda</p>
+
+    <div class="auth-error" id="authError"></div>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required autocomplete="username">
+      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+      <button type="submit" class="btn btn-block">Login</button>
+    </form>
+
+    <p class="auth-hint">Demo admin: <strong>admin</strong> / <strong>admin123</strong><br>Demo kasir: <strong>kasir1</strong> / <strong>kasir123</strong></p>
+  </div>
+</div>
+
+<footer>
+<p>© 2026 KasirKu UMKM</p>
+</footer>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

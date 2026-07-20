@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KasirKu UMKM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h2>KasirKu UMKM</h2>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                 <li><a href="#ai">AI Chat</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="nav-cta">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-text">
+            <h1>Kelola Usaha Lebih Mudah dengan KasirKu UMKM</h1>
+
+            <p>
+                Aplikasi kasir digital untuk membantu UMKM mengelola transaksi,
+                stok barang, dan laporan keuangan secara otomatis.
+            </p>
+              <a href="demo.html" class="btn">
+                   Coba Gratis
+              </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/hero.svg" alt="KasirKu">
+        </div>
+
+    </section>
+
+    <!-- Fitur -->
+    <section class="fitur">
+
+        <h2>Fitur Unggulan</h2>
+
+        <div class="fitur-list">
+
+            <div class="item">
+                <h3>Kasir Digital</h3>
+                <p>Mencatat transaksi lebih cepat.</p>
+            </div>
+
+            <div class="item">
+                <h3>Monitoring Stok</h3>
+                <p>Kontrol stok barang secara otomatis.</p>
+            </div>
+
+            <div class="item">
+                <h3>Laporan Otomatis</h3>
+                <p>Laporan harian dan bulanan.</p>
+            </div>
+
+            <div class="item">
+                <h3>QRIS Payment</h3>
+                <p>Mendukung pembayaran digital.</p>
+            </div>
+
+        </div>
+
+    </section>
+    <section id="ai" class="ai">
+
+    <h2>🤖 AI Chat KasirKu</h2>
+
+    <p>
+        Tanyakan apa saja mengenai bisnis UMKM.
+    </p>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="ai-message">
+            Halo 👋 Saya AI KasirKu.
+            Saya siap membantu bisnis Anda.
+        </div>
+
+    </div>
+
+    <div class="chat-chips" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;">
+        <button type="button" class="chip" onclick="kirimChip('Bagaimana cara kerja fitur stok?')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.8rem;cursor:pointer;">Fitur stok</button>
+        <button type="button" class="chip" onclick="kirimChip('Berapa harga paketnya?')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.8rem;cursor:pointer;">Harga paket</button>
+        <button type="button" class="chip" onclick="kirimChip('Bagaimana cara login?')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.8rem;cursor:pointer;">Cara login</button>
+        <button type="button" class="chip" onclick="kirimChip('Apakah bisa bayar QRIS?')" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.8rem;cursor:pointer;">Bayar QRIS</button>
+    </div>
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ketik pertanyaan..."
+            onkeydown="if(event.key==='Enter'){event.preventDefault();kirimPesan();}">
+
+        <button onclick="kirimPesan()" class="btn">
+            Kirim
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- Paket -->
+    <section id="paket">
+
+    <h2>Paket Layanan</h2>
+
+    <p>Pilih paket yang sesuai dengan kebutuhan bisnis Anda.</p>
+
+    <div class="paket-container">
+
+        <!-- Paket Basic -->
+        <div class="paket-card">
+
+            <img src="images/basic.svg" alt="Paket Basic">
+
+            <h3>Basic</h3>
+
+            <p>Cocok untuk UMKM yang baru memulai usaha.</p>
+
+            <ul>
+                <li>✔ Kasir Digital</li>
+                <li>✔ Laporan Harian</li>
+                <li>✔ Maksimal 100 Produk</li>
+            </ul>
+
+            <h4>Rp49.000 / Bulan</h4>
+
+            <a href="https://wa.me/62895421696434" class="btn" target="_blank">
+                Pesan Sekarang
+            </a>
+
+        </div>
+
+        <!-- Paket Pro -->
+        <div class="paket-card">
+
+            <img src="images/pro.svg" alt="Paket Pro">
+
+            <h3>Pro</h3>
+
+            <p>Cocok untuk usaha yang sedang berkembang.</p>
+
+            <ul>
+                <li>✔ Kasir Digital</li>
+                <li>✔ Monitoring Stok</li>
+                <li>✔ QRIS Payment</li>
+                <li>✔ Maksimal 500 Produk</li>
+            </ul>
+
+            <h4>Rp99.000 / Bulan</h4>
+
+            <a href="https://wa.me/62895421696434" class="btn" target="_blank">
+                Pesan Sekarang
+            </a>
+
+        </div>
+
+        <!-- Paket Premium -->
+        <div class="paket-card">
+
+            <img src="images/premium.svg" alt="Paket Premium">
+
+            <h3>Premium</h3>
+
+            <p>Semua fitur untuk bisnis yang lebih besar.</p>
+
+            <ul>
+                <li>✔ Semua Fitur Pro</li>
+                <li>✔ Dashboard Penjualan</li>
+                <li>✔ Unlimited Produk</li>
+                <li>✔ Support Prioritas</li>
+            </ul>
+
+            <h4>Rp199.000 / Bulan</h4>
+
+            <a href="https://wa.me/62895421696434" class="btn" target="_blank">
+                Pesan Sekarang
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 KasirKu UMKM</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

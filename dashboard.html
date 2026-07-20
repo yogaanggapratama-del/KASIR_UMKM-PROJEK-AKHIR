@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - KasirKu UMKM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo"><h2>KasirKu UMKM</h2></div>
+<ul>
+<li><a href="index.html">Situs Utama</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="dash-shell">
+
+  <aside class="dash-sidebar">
+    <div class="user-chip" id="userChip">Masuk sebagai ...</div>
+    <button class="tab-link active" data-tab="tab-ringkasan">Ringkasan</button>
+    <button class="tab-link" data-tab="tab-kasir">Kasir</button>
+    <button class="tab-link" data-tab="tab-produk" data-role="admin">Produk &amp; Kategori</button>
+    <button class="tab-link" data-tab="tab-pelanggan">Pelanggan</button>
+    <button class="tab-link" data-tab="tab-pengeluaran" data-role="admin">Pengeluaran</button>
+    <button class="tab-link" data-tab="tab-laporan">Laporan</button>
+    <button class="tab-link" data-tab="tab-pengguna" data-role="admin">Pengguna</button>
+    <a href="#" class="logout-link" onclick="logout(); return false;">Keluar</a>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- RINGKASAN -->
+    <section id="tab-ringkasan" class="dash-tab active">
+      <div class="dash-header">
+        <h2>Ringkasan</h2>
+      </div>
+      <div class="summary-row" id="ringkasanCards"></div>
+      <p style="color:var(--ink-soft);font-size:.9rem;">
+        Gunakan menu <strong>Kasir</strong> untuk mencatat transaksi baru,
+        <strong>Produk &amp; Kategori</strong> untuk mengatur stok dan harga,
+        <strong>Pelanggan</strong> untuk mencatat data pembeli,
+        <strong>Pengeluaran</strong> untuk mencatat biaya operasional, dan
+        <strong>Laporan</strong> untuk melihat rekap penjualan dan laba.
+      </p>
+    </section>
+
+    <!-- KASIR / POS -->
+    <section id="tab-kasir" class="dash-tab">
+      <div class="dash-header">
+        <h2>Kasir</h2>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <select id="posKategoriFilter" style="padding:10px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+          <option value="">Semua Kategori</option>
+        </select>
+        <select id="posPelanggan" style="padding:10px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;flex:1;min-width:180px;">
+          <option value="">Pelanggan Umum</option>
+        </select>
+      </div>
+
+      <div class="pos-grid">
+        <div class="pos-products" id="posProductGrid"></div>
+
+        <div class="cart-panel">
+          <h3>Keranjang</h3>
+          <div id="cartItems"></div>
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">Rp0</span>
+          </div>
+          <button class="btn btn-block" onclick="prosesBayar()">Proses Pembayaran</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUK & KATEGORI -->
+    <section id="tab-produk" class="dash-tab" data-role="admin">
+      <div class="dash-header">
+        <h2>Produk &amp; Kategori</h2>
+      </div>
+
+      <!-- KATEGORI -->
+      <h3 style="font-size:1rem;">Kategori Produk</h3>
+      <form id="kategoriForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <input type="text" id="kategoriNama" placeholder="Nama kategori (mis. Minuman)" required style="flex:1;min-width:180px;">
+        <button type="submit" class="btn btn-outline">Tambah Kategori</button>
+      </form>
+      <div id="kategoriList" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;"></div>
+
+      <!-- PRODUK -->
+      <h3 style="font-size:1rem;">Daftar Produk</h3>
+      <input type="text" id="produkSearch" placeholder="Cari produk..." style="max-width:260px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);margin-bottom:18px;font-family:inherit;">
+
+      <h3 id="produkFormTitle" style="font-size:1rem;">Tambah Produk</h3>
+      <form id="produkForm" class="produk-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+        <input type="hidden" id="produkId">
+        <input type="text" id="produkNama" placeholder="Nama produk" required style="flex:2;min-width:160px;">
+        <select id="produkKategori" required style="flex:1;min-width:140px;"></select>
+        <input type="number" id="produkHarga" placeholder="Harga" min="1" required style="flex:1;min-width:100px;">
+        <input type="number" id="produkStok" placeholder="Stok" min="0" required style="flex:1;min-width:100px;">
+        <button type="submit" class="btn">Simpan</button>
+      </form>
+
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Nama Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="produkTableBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- PELANGGAN -->
+    <section id="tab-pelanggan" class="dash-tab">
+      <div class="dash-header">
+        <h2>Manajemen Pelanggan</h2>
+      </div>
+
+      <form id="pelangganForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+        <input type="hidden" id="pelangganId">
+        <input type="text" id="pelangganNama" placeholder="Nama pelanggan" required style="flex:2;min-width:160px;">
+        <input type="text" id="pelangganTelepon" placeholder="No. telepon (opsional)" style="flex:1;min-width:140px;">
+        <button type="submit" class="btn">Simpan</button>
+      </form>
+
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Telepon</th>
+            <th>Total Belanja</th>
+            <th>Jumlah Transaksi</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="pelangganTableBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- PENGELUARAN -->
+    <section id="tab-pengeluaran" class="dash-tab" data-role="admin">
+      <div class="dash-header">
+        <h2>Pengeluaran / Biaya Operasional</h2>
+      </div>
+
+      <form id="pengeluaranForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+        <input type="date" id="pengeluaranTanggal" required style="padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+        <input type="text" id="pengeluaranKeterangan" placeholder="Keterangan (mis. Belanja bahan baku)" required style="flex:2;min-width:180px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+        <input type="number" id="pengeluaranJumlah" placeholder="Jumlah (Rp)" min="1" required style="flex:1;min-width:120px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+        <button type="submit" class="btn">Catat Pengeluaran</button>
+      </form>
+
+      <div class="summary-row">
+        <div class="stub">
+          <div class="label">Total Pengeluaran</div>
+          <div class="value" id="totalPengeluaran">Rp0</div>
+        </div>
+      </div>
+
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Keterangan</th>
+            <th>Jumlah</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="pengeluaranTableBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section id="tab-laporan" class="dash-tab">
+      <div class="dash-header">
+        <h2>Laporan Penjualan</h2>
+        <button class="btn btn-outline" onclick="exportLaporanCSV()">Export CSV</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:20px;">
+        <div>
+          <label style="font-size:.8rem;color:var(--ink-soft);display:block;margin-bottom:4px;">Dari Tanggal</label>
+          <input type="date" id="laporanDari" style="padding:10px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+        </div>
+        <div>
+          <label style="font-size:.8rem;color:var(--ink-soft);display:block;margin-bottom:4px;">Sampai Tanggal</label>
+          <input type="date" id="laporanSampai" style="padding:10px 14px;border-radius:10px;border:1px solid var(--line);font-family:inherit;">
+        </div>
+        <button class="btn btn-outline" onclick="renderLaporan()">Terapkan Filter</button>
+        <button class="btn btn-outline" onclick="resetFilterLaporan()">Reset</button>
+      </div>
+
+      <div class="summary-row">
+        <div class="stub">
+          <div class="label">Total Pendapatan</div>
+          <div class="value" id="laporanTotal">Rp0</div>
+        </div>
+        <div class="stub">
+          <div class="label">Jumlah Transaksi</div>
+          <div class="value" id="laporanJumlahTx">0</div>
+        </div>
+        <div class="stub" data-role="admin">
+          <div class="label">Total Pengeluaran</div>
+          <div class="value" id="laporanPengeluaran">Rp0</div>
+        </div>
+        <div class="stub" data-role="admin">
+          <div class="label">Estimasi Laba</div>
+          <div class="value" id="laporanLaba">Rp0</div>
+        </div>
+      </div>
+
+      <div id="laporanChart" style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:24px;box-shadow:var(--shadow);overflow-x:auto;"></div>
+
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Kasir</th>
+            <th>Pelanggan</th>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="laporanTableBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- PENGGUNA -->
+    <section id="tab-pengguna" class="dash-tab" data-role="admin">
+      <div class="dash-header">
+        <h2>Manajemen Pengguna</h2>
+      </div>
+
+      <form id="penggunaForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+        <input type="text" id="penggunaUsername" placeholder="Username" required style="flex:1;min-width:140px;">
+        <input type="text" id="penggunaNama" placeholder="Nama lengkap" required style="flex:1;min-width:140px;">
+        <input type="password" id="penggunaPassword" placeholder="Password" required style="flex:1;min-width:140px;">
+        <select id="penggunaRole" style="min-width:120px;">
+          <option value="kasir">Kasir</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit" class="btn">Tambah Pengguna</button>
+      </form>
+
+      <div class="table-scroll"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Nama</th>
+            <th>Role</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="penggunaTableBody"></tbody>
+      </table></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="receiptOverlay" style="display:none;position:fixed;inset:0;background:rgba(11,61,51,.45);z-index:300;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;max-width:320px;width:90%;padding:24px;font-family:'IBM Plex Mono',monospace;">
+    <h3 style="text-align:center;font-family:'Poppins',sans-serif;">KasirKu UMKM</h3>
+    <p style="text-align:center;font-size:.75rem;color:var(--ink-soft);margin-top:-8px;">Struk Pembayaran</p>
+    <div id="receiptBody" style="font-size:.85rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:12px 0;margin:12px 0;"></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-outline btn-block" onclick="document.getElementById('receiptOverlay').style.display='none'">Tutup</button>
+      <button class="btn btn-block" onclick="window.print()">Cetak</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
